@@ -36,6 +36,11 @@ class MainActivity : AppCompatActivity() {
             NotificationManager.IMPORTANCE_DEFAULT
         ))
         notificationManager.createNotificationChannel(NotificationChannel(
+            CHANNEL_MESSAGE_BOARD,
+            getString(R.string.channel_message_board),
+            NotificationManager.IMPORTANCE_DEFAULT
+        ))
+        notificationManager.createNotificationChannel(NotificationChannel(
             CHANNEL_FRIEND_FRONT,
             getString(R.string.channel_friend_front),
             NotificationManager.IMPORTANCE_DEFAULT

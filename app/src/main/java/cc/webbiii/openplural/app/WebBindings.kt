@@ -72,6 +72,20 @@ class WebBindings(private val ctx: Context,
     }
 
     @JavascriptInterface
+    fun notifyUnreadBoardMessages(title: String, message: String) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            return
+        }
+
+        val notification = NotificationCompat.Builder(ctx, CHANNEL_MESSAGE_BOARD)
+            .setContentTitle(title)
+            .setContentText(message)
+            .setSmallIcon(R.drawable.ic_notify)
+            .build()
+        notificationManager.notify(COMMON_NOTIFICATION_ID, notification)
+    }
+
+    @JavascriptInterface
     fun getAppVersion(): String {
         try {
             val info = ctx.packageManager.getPackageInfo(ctx.packageName, 0)

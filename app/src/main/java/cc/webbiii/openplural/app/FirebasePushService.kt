@@ -54,8 +54,4 @@ class FirebasePushService : FirebaseMessagingService() {
             .setAutoCancel(true)
             .build()
     }
-
-    private fun makeUniqueCounter(): Int {
-        return ((System.currentTimeMillis() / 1000L) - 1700000000L).toInt()
-    }
 }

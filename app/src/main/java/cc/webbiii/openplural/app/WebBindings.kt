@@ -68,11 +68,11 @@ class WebBindings(private val ctx: Context,
             .setContentText(fronters)
             .setSmallIcon(R.drawable.ic_notify)
             .build()
-        notificationManager.notify(COMMON_NOTIFICATION_ID, notification)
+        notificationManager.notify("front", COMMON_NOTIFICATION_ID, notification)
     }
 
     @JavascriptInterface
-    fun notifyUnreadBoardMessages(title: String, message: String) {
+    fun notifyBoardMessages(title: String, message: String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             return
         }
@@ -82,7 +82,7 @@ class WebBindings(private val ctx: Context,
             .setContentText(message)
             .setSmallIcon(R.drawable.ic_notify)
             .build()
-        notificationManager.notify(COMMON_NOTIFICATION_ID, notification)
+        notificationManager.notify("board-messages", makeUniqueCounter(), notification)
     }
 
     @JavascriptInterface
